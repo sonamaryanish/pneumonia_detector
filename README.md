@@ -13,6 +13,7 @@ The model classifies images into:
 This project uses a CNN architecture with batch normalization, dropout, and global average pooling to improve accuracy and reduce overfitting. It is trained on chest X-ray images and can predict whether a patient has pneumonia or not.
 
 **Model Architecture**
+
       Conv2D (32 → 64 → 128 → 256 filters)
       Batch Normalization
       MaxPooling2D
@@ -23,22 +24,25 @@ This project uses a CNN architecture with batch normalization, dropout, and glob
 
 
 **Dataset Structure**
-chest_xray/
-│── train/
-│   ├── NORMAL/
-│   ├── PNEUMONIA/
-│
-│── test/
-│   ├── NORMAL/
-│   ├── PNEUMONIA/
-│
-│── val/
-    ├── NORMAL/
-    ├── PNEUMONIA/
+
+                
+                chest_xray/
+                │── train/
+                │   ├── NORMAL/
+                │   ├── PNEUMONIA/
+                │
+                │── test/
+                │   ├── NORMAL/
+                │   ├── PNEUMONIA/
+                │
+                │── val/
+                    ├── NORMAL/
+                    ├── PNEUMONIA/
 
 
 
 ** Image Preprocessing**
+
     Resize images to 150 × 150
     Normalize pixel values (1./255)
     Data Augmentation:
