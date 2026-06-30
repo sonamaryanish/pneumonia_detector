@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pneumonia Detection AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e9f2ff, #f8fbff);
+            font-family: Arial;
+        }
+
+        .container {
+            margin-top: 40px;
+            max-width: 750px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-weight: bold;
+            color: #1f3c88;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            padding: 25px;
+        }
+
+        .btn-custom {
+            background-color: #1f3c88;
+            color: white;
+        }
+
+        .btn-custom:hover {
+            background-color: #16306a;
+        }
+
+        img {
+            margin-top: 15px;
+            border-radius: 12px;
+            border: 2px solid #ddd;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .normal {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .pneumonia {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🫁 Pneumonia Detection System</h1>
+        <p>Deep Learning based Chest X-Ray Classification using CNN</p>
+    </div>
+
+    <div class="card">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label class="form-label"><b>Upload Chest X-Ray Image</b></label>
+
+            <input class="form-control mb-3" type="file" name="file" required>
+
+            <button class="btn btn-custom w-100">
+                Predict
+            </button>
+
+        </form>
+
+        {% if image_path %}
+            <hr>
+            <h5>Preview</h5>
+            <img src="{{ image_path }}" width="320">
+        {% endif %}
+
+        {% if prediction %}
+            <div class="result-box {% if prediction == 'Pneumonia' %}pneumonia{% else %}normal{% endif %}">
+
+                <h4>Result: {{ prediction }}</h4>
+
+                {% if prediction == "Pneumonia" %}
+                    <p>⚠️ Signs of Pneumonia detected. Please consult a doctor.</p>
+                {% else %}
+                    <p>✅ No Pneumonia detected. Lungs appear normal.</p>
+                {% endif %}
+
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
